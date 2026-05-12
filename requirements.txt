@@ -1,0 +1,6 @@
+fastapi
+sqlmodel
+uvicorn[standard]
+yfinance
+pandas
+requests

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Price Research</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1>📈 Stock Price Research</h1>
+      <p class="subtitle">Powered by FastAPI · SQLModel · SQLite</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── Fetch Stocks ──────────────────────────────────────────────── -->
+    <section class="card">
+      <h2>⬇️ Load Stock Data</h2>
+      <p>Enter ticker symbols separated by commas to fetch and store historical prices.</p>
+      <div class="row">
+        <input id="fetchTickers" type="text"
+               placeholder="e.g. AAPL, TSLA, NVDA, MSFT" />
+        <input id="fetchStart" type="date" value="2020-01-01" />
+        <button id="fetchBtn" onclick="fetchStocks()">Fetch & Store</button>
+      </div>
+      <div id="fetchResult" class="result hidden"></div>
+    </section>
+
+    <!-- ── Available Tickers ─────────────────────────────────────────── -->
+    <section class="card">
+      <h2>📋 Available Tickers</h2>
+      <button onclick="loadTickers()">Refresh List</button>
+      <div id="tickerList" class="tag-container"></div>
+    </section>
+
+    <!-- ── Price History ─────────────────────────────────────────────── -->
+    <section class="card">
+      <h2>📊 Price History</h2>
+      <div class="row">
+        <input id="historyTicker" type="text" placeholder="Ticker (e.g. AAPL)" />
+        <input id="historyLimit"  type="number" value="30" min="1" max="5000" />
+        <button onclick="loadHistory()">Load History</button>
+      </div>
+      <div id="historyResult" class="result hidden"></div>
+      <table id="historyTable" class="hidden">
+        <thead>
+          <tr>
+            <th>Date</th><th>Open</th><th>High</th>
+            <th>Low</th><th>Close</th><th>Volume</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </section>
+
+    <!-- ── Summary Stats ─────────────────────────────────────────────── -->
+    <section class="card">
+      <h2>📐 Summary Statistics</h2>
+      <div class="row">
+        <input id="summaryTicker" type="text" placeholder="Ticker (e.g. AAPL)" />
+        <button onclick="loadSummary()">Get Summary</button>
+      </div>
+      <div id="summaryResult" class="result hidden"></div>
+      <div id="summaryCards" class="stats-grid hidden"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Stock Price Research API &nbsp;·&nbsp;
+       <a href="/docs" target="_blank">API Docs (Swagger)</a> &nbsp;·&nbsp;
+       <a href="/redoc" target="_blank">ReDoc</a>
+    </p>
+  </footer>
+
+  <script src="/static/script.js"></script>
+  <script>
+    // Auto-load ticker list on page load
+    window.addEventListener("DOMContentLoaded", loadTickers);
+  </script>
+
+</body>
+</html>
